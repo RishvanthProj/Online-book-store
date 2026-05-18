@@ -4,7 +4,7 @@
 Thank you for your Pull Request. Please provide a description above and review
 the requirements below.
 
-Contributors guide: https://github.com/shashirajraja/onlinebookstore/blob/master/CONTRIBUTING.md
+Contributors guide: CONTRIBUTING.md
 -->
 
 #### References

@@ -1,143 +1,129 @@
-# <a href="https://youtu.be/mLFPodZO8Iw" target="_blank"> OnlineBookStore </a> 
-- A Java Web Developement Project
-- **Youtube VIDEO** for step by step Local Setup Guide : https://youtu.be/mLFPodZO8Iw
-- **Youtube VIDEO** for local setup of tender management project: https://www.youtube.com/watch?v=7CE3aY4e644
-<!--Check out the Live website demo: [https://theonlinebookstore.herokuapp.com](https://theonlinebookstore.herokuapp.com)-->
-- User Login Credentials: (shashi/shashi)
-- Admin Login Credentials: (Admin/Admin)
-<hr>
+# 📚 Laya's Book Haven
 
-### About
+> A beautiful, robust, and feature-rich Java Web Application for browsing, purchasing, and managing books online.
 
-A user-friendly Online Bookstore project in which users can log in or register, view the available books, select books along with their quantity, and buy them. Users can also get payment receipts after successful payment. The project can also be used by the administrator, who can add new books, remove books, increase and decrease the quantity of books, change the price of the books as well as maintain the selling history of books.
+Laya's Book Haven is a user-friendly online bookstore project built using Java, J2EE Servlets, JDBC, and a MySQL database. It supports full user registration, catalog exploration, shopping cart management, payment simulation, and a comprehensive administration dashboard to manage book stocks, prices, and sales history.
 
-![onlinebookstore](https://user-images.githubusercontent.com/34605595/137615096-8447d32d-bddc-4f13-a8ed-3c0f4dd5e04e.png)
+---
 
-<span style="color:blue">**This Website is built for following purpose:-**</span>
-- For Selling books online.
-- Maintaining books selling history.
-- Adding and managing books.
-- User Friendly.
-- For Implementation of Http Servlets in Java.
-- This is a Mini-project developed using Java, Jdbc, And Servlets.
+## ✨ Key Features
 
-<span style="color:blue">**Admin Have Following Access for this online store site:-**</span>
-- Add New Books.
-- View Books Available.
-- Remove Books.
-- Increase Books Amount.
+### 👤 Customer Experience
+* **Account Management:** Easy customer registration and secure login.
+* **Catalog Browsing:** View list of available books with covers, names, authors, and prices.
+* **Interactive Shopping Cart:** Select quantities, add books, and dynamically update cart items.
+* **Simulated Checkout:** Smooth payment processing with an automatically generated billing receipt.
 
-<span style="color:blue">**Users Have Following Access for this online store site:-**</span>
-- Create New Account or Register.
-- Login.
-- View Available Books.
-- Select Books to Buy.
-- Select Books Quantity.
-- Buy Books.
-- Get Payment Receipt.
+### 👑 Administrator Dashboard
+* **Inventory Control:** Add new books with detailed descriptions (ISBN/Barcode, title, author, price, and stock quantity).
+* **Stock Management:** Dynamically increase or decrease stock levels and remove out-of-print books.
+* **Price Adjustment:** Update book pricing in real-time.
+* **Sales Tracking:** Maintain and view historical logs of bookstore sales.
 
-### Technologies used:-
-1. Front-End Development:
-- HTML
-- CSS
-- Javascript
-- BootStrap
+---
 
-2. Back-End Development:
-- Java [JDK 8+]
-- JDBC
-- Servlet
+## 🛠️ Technology Stack
 
-3. Database:
-- MySql
+* **Front-End:** HTML5, CSS3, JavaScript, Bootstrap 4
+* **Back-End:** Java JDK 8+, JDBC, J2EE Http Servlets
+* **Database:** MySQL 8+
+* **Build System:** Apache Maven
+* **Application Server:** Apache Tomcat 8.0+
 
-### ================ Software And Tools Required ================
-- : Git [https://www.youtube.com/watch?v=gv7VPQ4LZ7g]
-- : Java JDK 8+ [https://www.youtube.com/watch?v=O9PWH9SeTTE]
-- : Eclipse EE (Enterprise Edition) [https://www.youtube.com/watch?v=8aDsEV7txXE]
-- : Apache Maven [https://www.youtube.com/watch?v=jd2zx3dLjuw]
-- : Tomcat v8.0+ [https://youtu.be/mLFPodZO8Iw?t=903]
-- : MySQL Server [https://www.youtube.com/watch?v=Ydh5jYA6Frs]
-- : MySQL Workbench (optional) [https://www.youtube.com/watch?v=t79oCeTXHwg]
+---
 
-### ================= Dummy Database Initialization =================
+## 💾 Database Setup
 
-STEP 1: Open MySQL Command Prompt or MySQL Workbench
+Follow these commands to initialize your local database:
 
-STEP 2: Login to the administrator user as : ```mysql -u <username> -p``` (Enter Password if asked)
+1. Open your MySQL Command Line Interface or MySQL Workbench.
+2. Run the following commands to create the database schema and populate it with dummy data:
 
-STEP 3: Copy paste the following MySql Commands-
-```MySQL
-create database if not exists onlinebookstore;
+```sql
+-- Create database
+CREATE DATABASE IF NOT EXISTS layasbookhaven;
+USE layasbookhaven;
 
-use onlinebookstore;
+-- Create books table
+CREATE TABLE IF NOT EXISTS books (
+    barcode VARCHAR(100) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    price INT NOT NULL,
+    quantity INT NOT NULL
+);
 
-create table if not exists books(barcode varchar(100) primary key, name varchar(100), author varchar(100), price int, quantity int);
+-- Create users table
+CREATE TABLE IF NOT EXISTS users (
+    username VARCHAR(100) PRIMARY KEY,
+    password VARCHAR(100) NOT NULL,
+    firstname VARCHAR(100) NOT NULL,
+    lastname VARCHAR(100) NOT NULL,
+    address TEXT NOT NULL,
+    phone VARCHAR(100) NOT NULL,
+    mailid VARCHAR(100) NOT NULL,
+    usertype INT NOT NULL -- 1: Admin, 2: Customer
+);
 
-create table if not exists users(username varchar(100) primary key,password varchar(100), firstname varchar(100),
-    lastname varchar(100),address text, phone varchar(100),mailid varchar(100),usertype int);
+-- Insert dummy books
+INSERT INTO books VALUES('9780134190500', 'Data Structures Through C', 'G.S. Baluja', 525, 20);
+INSERT INTO books VALUES('9780134190563', 'The Go Programming Language', 'Alan A. A. Donovan and Brian W. Kernighan', 400, 8);
+INSERT INTO books VALUES('9780133053036', 'C++ Primer', 'Stanley Lippman and Josée Lajoie and Barbara Moo', 976, 13);
+INSERT INTO books VALUES('9781718500457', 'The Rust Programming Language', 'Steve Klabnik and Carol Nichols', 560, 12);
+INSERT INTO books VALUES('9781491910740', 'Head First Java', 'Kathy Sierra and Bert Bates and Trisha Gee', 754, 23);
+INSERT INTO books VALUES('9781492056300', 'Fluent Python', 'Luciano Ramalho', 1014, 5);
+INSERT INTO books VALUES('9780132350884', 'Clean Code', 'Robert C. Martin', 288, 3);
 
-insert into books values('9780134190563','The Go Programming Language','Alan A. A. Donovan and Brian W. Kernighan',400,8);
-insert into books values('9780133053036','C++ Primer','Stanley Lippman and Josée Lajoie and Barbara Moo',976,13);
-insert into books values('9781718500457','The Rust Programming Language','Steve Klabnik and Carol Nichols',560,12);
-insert into books values('9781491910740','Head First Java','Kathy Sierra and Bert Bates and Trisha Gee',754,23);
-insert into books values('9781492056300','Fluent Python','Luciano Ramalho',1014,5);
-insert into books values('9781720043997','The Road to Learn React','Robin Wieruch',239,18);
-insert into books values('9780132350884','Clean Code: A Handbook of Agile Software Craftsmanship','Robert C Martin',288,3);
-insert into books values('9780132181273','Domain-Driven Design','Eric Evans',560,28);
-insert into books values('9781951204006','A Programmers Guide to Computer Science','William Springer',188,4);
-insert into books values('9780316204552','The Soul of a New Machine','Tracy Kidder',293,30);
-insert into books values('9780132778046','Effective Java','Joshua Bloch',368,21);
-insert into books values('9781484255995','Practical Rust Projects','Shing Lyu',257,15);
-insert into users values('demo','demo','Demo','User','Demo Home','42502216225','demo@gmail.com',2);
-insert into users values('Admin','Admin','Mr.','Admin','Haldia WB','9584552224521','admin@gmail.com',1);
-insert into users values('shashi','shashi','Shashi','Raj','Bihar','1236547089','shashi@gmail.com',2);
+-- Insert default user accounts (Passwords match Usernames)
+INSERT INTO users VALUES('demo', 'demo', 'Demo', 'User', 'Demo Avenue', '4250221622', 'demo@gmail.com', 2);
+INSERT INTO users VALUES('Admin', 'Admin', 'Laya', 'Admin', 'Admin Suite', '9584552224', 'admin@layasbookhaven.com', 1);
+INSERT INTO users VALUES('laya', 'laya', 'Laya', 'Customer', 'Haven Way', '1236547089', 'laya@layasbookhaven.com', 2);
 
-commit;
-
+COMMIT;
 ```
 
-### ========== Importing and Running The Project Through Eclipse EE ==========
+---
 
-Step 0: Open Eclipse Enterprise Edition. [Install, if not already installed.]
+## 🚀 Quick Start & Installation
 
-Step 1: Click On File > Import > Git > Projects From Git > Clone Uri > Paste The Repository Url as: ```https://github.com/shashirajraja/onlinebookstore.git```> Select master Branch > Next > Next > Finish.
+### Step 1: Clone and Configure
+1. Clone this repository to your local workspace.
+2. Navigate to `src/main/resources/application.properties` and update the connection details to match your local MySQL configuration:
+   ```properties
+   db.driver=com.mysql.cj.jdbc.Driver
+   db.host=jdbc:mysql://localhost
+   db.port=3306
+   db.name=layasbookhaven
+   db.username=your_mysql_username
+   db.password=your_mysql_password
+   ```
 
-Step 2. a: Go inside ```src/main/resources > application.properties``` and update the value of database details as per your usage, like db.driver, db.host, db.username and db.password according to your installed mysql/postgresql admin user credentials.
+### Step 2: Build the Application
+Ensure you have Apache Maven installed. Run the following command in the project root:
+```bash
+mvn clean install
+```
+This generates a deployable WAR package under the `target/` directory named `layasbookhaven.war`.
 
-Step 2.b: Right Click on Project > Run as > Maven Build > In the goals field enter "clean install" > apply > run
+### Step 3: Run on Apache Tomcat Server
+1. Copy the generated `layasbookhaven.war` file to the `webapps/` folder of your Apache Tomcat server installation.
+2. Start the Tomcat server.
+3. Open your browser and navigate to:
+   [http://localhost:8083/layasbookhaven/](http://localhost:8083/layasbookhaven/)
 
-Step 2.c: Right Click On Project > Build Path > Configure Build Path > Libraries > Remove and Update Any Libraries if Red Mark Exists > Finish.
+---
 
-Step 3: [Only If Tomcat Server is not configured in Eclipse] : Right Click On Project > Run As > Run On Server > Select Tomcat V8.0 > (Select Tomcat V8.0 Installation Location If Asked) Next > Add onlinebookstore > Finish.
+## 🔑 Default Login Credentials
 
-Step 4: In The Server Tab > Double Click On Tomcat Server > Ports > Change The Port Number For Http/1.1 To 8083 > Close And Save.
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| **Administrator** | `Admin` | `Admin` |
+| **Customer (Demo)** | `demo` | `demo` |
+| **Customer (Laya)** | `laya` | `laya` |
 
-Step 5: Right Click On Project > Run As > Run On Server > Select Tomcat v8.0 > Next > Add All> Done.
+---
 
-Step 6: Check Running The Site At  <a href="http://localhost:8083/onlinebookstore/">http://localhost:8083/onlinebookstore/</a>
-
-Step 7: Default Username And Password For Admin Is "Admin" And "Admin"
-
-Step 8: The default Username And Password For User Is "shashi" And "shashi"
-
-## FAQ
-**Question:1** Unable to Connect to Database?
-
-**Answer:** Please check you have installed the mysql correctly and have updated the correct db details in application.properties file. Also you can try doing maven clean install and force update the project and restart.
-<hr>
-
-Note:- Considering this as a Sample Project, we have not much considered of web security.
-#### Some Screenshots for the project:
-<img width="941" alt="image" src="https://user-images.githubusercontent.com/34605595/224769637-37c34d4b-26e7-4d49-b990-4c09b260ec31.png">
-<img width="954" alt="image" src="https://user-images.githubusercontent.com/34605595/224769990-f440f74d-41b2-4629-ba1c-a87267f225d9.png">
-<img width="930" alt="image" src="https://user-images.githubusercontent.com/34605595/224770145-5902054f-5943-44ac-b02f-92097c8a6972.png">
-<img width="934" alt="image" src="https://user-images.githubusercontent.com/34605595/224770257-e18a3810-0457-4b78-bf46-cf82746708ee.png">
-<img width="946" alt="image" src="https://user-images.githubusercontent.com/34605595/224770392-5a5478d2-98cc-44ee-8689-132b6b16af80.png">
-
-
-#### "Suggestions and project improvement ideas are welcomed!"
-
-<bold>Thanks a lot,</bold><br/>
-                                                                                                        Project Leader<br/>
-                                                                                                         <b>Shashi Raj</b>
+## ⚖️ Credits & Licenses
+This project has been rebranded, customized, and enhanced to form **Laya's Book Haven**. 
+The base logic of this application is inspired by the open-source Java J2EE project originally created by [shashirajraja](https://github.com/shashirajraja/onlinebookstore). 
+All copyrights of the base open-source template remain with their respective owners, and this customized version is distributed under the MIT License for educational and portfolio demonstration purposes.

@@ -1,6 +1,6 @@
-CREATE DATABASE if not exists onlinebookstore;
+CREATE DATABASE if not exists layasbookhaven;
 
-\c onlinebookstore
+USE layasbookhaven;
 
 CREATE TABLE if not exists books 
   ( 
